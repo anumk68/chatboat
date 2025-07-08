@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
-import Dashboard from './components/Dashboard';
+import Dashboard from './components/Reports/Dashboard';
 import Tabs from './components/Tabs';
 import Chats from './components/Chats';
 import Traffic from './components/Engages/Traffics/Traffic';
@@ -12,7 +12,7 @@ import Goals from './components/Engages/Goals';
 import Campaigns from './components/Engages/Campaigns';
 
 const App = () => {
-  const [active, setActive] = useState('Dashboard');
+  const [active, setActive] = useState('Chats');
   const [collapsed, setCollapsed] = useState(false);
 
   const toggleSidebar = () => setCollapsed(prev => !prev);
@@ -43,7 +43,7 @@ const App = () => {
       <Sidebar setActive={setActive} active={active} collapsed={collapsed} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar onToggle={toggleSidebar} />
-        <main className="flex-1 px-4 bg-white text-black rounded-2xl shadow-lg overflow-y-auto">
+        <main className="flex-1 px-4 bg-white text-black rounded-2xl shadow-lg">
           {renderComponent()}
         </main>
       </div>

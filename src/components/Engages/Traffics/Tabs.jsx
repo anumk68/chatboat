@@ -95,29 +95,29 @@ export default function Tabs() {
   const [actionMenuOpen, setActionMenuOpen] = useState(false);
   const dropdownRef = useRef();
 
-  //   const renderPanel = () => {
-  //     switch (activeTab) {
-  //       case "all":
-  //         return <Allcustomers />;
-  //       case "chatting":
-  //         return <Chatting />;
-  //       case "supervised":
-  //         return <Supervised />;
-  //       case "queued":
-  //         return <Queued />;
-  //       case "waiting":
-  //         return <WaitingForReply />;
-  //       case "invited":
-  //         return <Invited />;
-  //       case "browsing":
-  //         return <Browsing />;
-  //       default:
-  //         return null;
-  //     }
-  //   };
+    const renderPanel = () => {
+      switch (activeTab) {
+        case "all":
+          return <Allcustomers />;
+        case "chatting":
+          return <Chatting />;
+        case "supervised":
+          return <Supervised />;
+        case "queued":
+          return <Queued />;
+        case "waiting":
+          return <WaitingForReply />;
+        case "invited":
+          return <Invited />;
+        case "browsing":
+          return <Browsing />;
+        default:
+          return null;
+      }
+    };
 
   return (
-    <div className="flex w-full items-center justify-between p-4">
+    <div className="flex w-full items-center justify-between p-4 overflow-y-hidden">
       <div className="w-full h-screen ">
         <div class="flex w-full items-center justify-between p-4 border-b border-gray-200 ">
           <div class="flex items-center">
@@ -166,6 +166,9 @@ export default function Tabs() {
               </button>
             ))}
           </div>
+
+
+
           {/* actions */}
           <div className="  border-l b border-gray-200" ref={dropdownRef}>
             <button
@@ -325,6 +328,9 @@ export default function Tabs() {
             )}
           </div>
         </div>
+        <div className="mt-4">
+  {renderPanel()}
+</div>
       </div>
 
       {/* <!-- Right Sidebar --> */}
